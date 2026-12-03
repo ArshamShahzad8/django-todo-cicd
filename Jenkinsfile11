@@ -6,19 +6,10 @@ pipeline {
         stage('Code Checkout') {
             steps {
                 script {
-                    checkout scm
+                    def scmVars = checkout scm
 
-                    env.CHECKED_OUT_BRANCH = sh(
-                        script: "git rev-parse --abbrev-ref HEAD",
-                        returnStdout: true
-                    ).trim()
-
-                    if (env.CHECKED_OUT_BRANCH == 'HEAD') {
-                        env.CHECKED_OUT_BRANCH = sh(
-                            script: "git branch -r --contains HEAD | grep -v 'HEAD' | head -n 1 | sed 's|.*/||'",
-                            returnStdout: true
-                        ).trim()
-                    }
+                    env.CHECKED_OUT_BRANCH = scmVars.GIT_BRANCH
+                        .replaceFirst(/^origin\//, '')
 
                     def remoteUrl = sh(
                         script: 'git config --get remote.origin.url',
