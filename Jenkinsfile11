@@ -40,7 +40,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building Docker image...'
-                sh 'docker build --invalid-option .'
+                sh 'docker build -t todo .'
             }
         }
 
